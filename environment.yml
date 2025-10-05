@@ -1,0 +1,23 @@
+name: cs690a-st-imputation-a2
+channels:
+  - conda-forge
+  - bioconda
+  - pytorch
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - scikit-image
+  - matplotlib
+  - anndata>=0.9
+  - scanpy>=1.9
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - pip:
+      - scvi-tools>=1.1.2
+      - tqdm
