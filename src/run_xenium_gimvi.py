@@ -1,12 +1,13 @@
 import os, argparse, numpy as np, pandas as pd, scanpy as sc
 from pathlib import Path
-from .gimvi_runner import setup_and_train_gimvi
-from .metrics import ssim_matrix
-from .utils import ensure_dir, save_json
+from gimvi_runner import setup_and_train_gimvi
+from metrics import ssim_matrix
+from utils import ensure_dir, save_json
 
 def impute_fold(sp_path, sc_path, out_dir):
     ad_sp=sc.read_h5ad(sp_path); ad_sc=sc.read_h5ad(sc_path)
-    model, ad_all, shared=setup_and_train_gimvi(ad_sp, ad_sc, latent_dim=20, max_epochs=100)
+    model, ad_all, shared=setup_and_train_gimvi(ad_sp, ad_sc, latent_dim=20,
+                                            max_epochs=100,use_cuda=False)
     n_sp=ad_sp.n_obs
     X_hat=model.get_normalized_expression(adata=ad_all)[:n_sp,:]
     var=ad_sp.var.copy()

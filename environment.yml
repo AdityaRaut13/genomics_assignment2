@@ -1,4 +1,4 @@
-name: cs690a-st-imputation-a2
+name: st_imputation
 channels:
   - conda-forge
   - bioconda
@@ -17,7 +17,6 @@ dependencies:
   - pytorch
   - torchvision
   - torchaudio
-  - pytorch-cuda=12.1
   - pip:
       - scvi-tools>=1.1.2
       - tqdm
