@@ -1,3 +1,6 @@
 *.h5ad filter=lfs diff=lfs merge=lfs -text
 *.tif filter=lfs diff=lfs merge=lfs -text
 *.tiff filter=lfs diff=lfs merge=lfs -text
+outputs/xenium_spage_all/fold_1/SpaGE_Xenium_fold1.csv filter=lfs diff=lfs merge=lfs -text
+outputs/xenium_spage_all/fold_2/SpaGE_Xenium_fold2.csv filter=lfs diff=lfs merge=lfs -text
+outputs/xenium_spage_all/fold_3/SpaGE_Xenium_fold3.csv filter=lfs diff=lfs merge=lfs -text

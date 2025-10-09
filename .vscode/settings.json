@@ -15,5 +15,16 @@
         "Visium",
         "xenium"
     ],
-    "cSpell.enabled": false
+    "cSpell.enabled": false,
+    "python.languageServer": "Pylance",
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+          "before": ["g", "d"],
+          "commands": ["editor.action.revealDefinition"]
+        },
+        {
+          "before": ["g", "D"],
+          "commands": ["editor.action.peekDefinition"]
+        }
+    ],
 }
