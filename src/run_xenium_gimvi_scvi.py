@@ -134,13 +134,12 @@ def _run_one_fold(
     GIMVI.setup_anndata(adata_spa)
     BATCH = 1024
 
-    model = GIMVI(adata_seq, adata_spa, n_latent=n_latent)
+    model = GIMVI(adata_seq, adata_spa, n_latent=n_latent, n_hidden=256)
     model.train(
         max_epochs=max_epochs,
         early_stopping=early_stopping,
         enable_checkpointing=False,
         batch_size=BATCH,
-        n_hidden=256,
         accelerator="gpu",
         devices=1,
         precision="16-mixed",
