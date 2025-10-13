@@ -128,7 +128,7 @@ def main():
         adata_seq,
         adata_spa,
         n_latent=args.n_latent,
-        n_hidden=256,
+        # n_hidden=256,
     )
     model.train(
         max_epochs=args.max_epochs,

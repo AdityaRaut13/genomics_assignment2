@@ -134,7 +134,7 @@ def _run_one_fold(
     GIMVI.setup_anndata(adata_spa)
     BATCH = 1024
 
-    model = GIMVI(adata_seq, adata_spa, n_latent=n_latent, n_hidden=256)
+    model = GIMVI(adata_seq, adata_spa, n_latent=n_latent)
     model.train(
         max_epochs=max_epochs,
         early_stopping=early_stopping,
