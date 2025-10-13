@@ -126,16 +126,24 @@ def _run_one_fold(
     # === Train GIMVI (GPU if available; scvi auto-selects torch device) ===
     scvi.settings.seed = 0
     scvi.settings.logging_dir = str(out_dir / "scvi_logs")
+    scvi.settings.dl_num_workers = max(2, os.cpu_count() - 2)  # tweak for Kaggle VM
+    scvi.settings.dl_pin_memory = True
     os.environ["SCVI_LOGGING_DIR"] = str(out_dir / "scvi_logs")
 
     GIMVI.setup_anndata(adata_seq)
     GIMVI.setup_anndata(adata_spa)
+    BATCH = 1024
 
     model = GIMVI(adata_seq, adata_spa, n_latent=n_latent)
     model.train(
         max_epochs=max_epochs,
         early_stopping=early_stopping,
         enable_checkpointing=False,
+        batch_size=BATCH,
+        n_hidden=256,
+        accelerator="gpu",
+        devices=1,
+        precision="16-mixed",
         logger=False,
         log_every_n_steps=0,
         default_root_dir=str(out_dir),
